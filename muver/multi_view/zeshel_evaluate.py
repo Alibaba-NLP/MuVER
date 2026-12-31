@@ -136,7 +136,7 @@ def evaluate_bi_model(model, tokenizer, dataset, mode, encode_batch_size = 16, d
                 predict_title_dict = {}
 
                 ids = 0
-                while len(predict_title_dict.keys()) < 200:#top_k[-1]:
+                while ids < len(predict_ids) and len(predict_title_dict) < 200:
                     title = world_entity_titles[world][predict_ids[ids]] 
                     title_score = predict_title_dict.get(title, 0) + scores[ids]
                     predict_title_dict[title] = title_score
@@ -146,7 +146,7 @@ def evaluate_bi_model(model, tokenizer, dataset, mode, encode_batch_size = 16, d
             else:
                 predict_title = []
                 ids = 0
-                while len(predict_title) < 64:
+                while ids < len(predict_ids) and len(predict_title) < 64:
                     title = world_entity_titles[world][predict_ids[ids]]
                     if title not in predict_title:
                         predict_title.append(title)
